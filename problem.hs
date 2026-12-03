@@ -5,9 +5,6 @@ pitchL, pitchW :: Double
 pitchL = 105.0
 pitchW = 68.0
 
-precision :: Int
-precision = 3
-
 type Point = (Double, Double)
 
 -- 1. generatoru de numere random cu iterate
@@ -44,15 +41,15 @@ data TernaryTree a
   = Leaf !a
   | Node !(TernaryTree a) !(TernaryTree a) !(TernaryTree a)
 
--- construieste arborele de inaltime h 
-buildTree :: Int -> [Double] -> (TernaryTree [Double], [Double])
-buildTree 0 xs =
-  let leafData = take precision xs
-   in leafData `seq` (Leaf leafData, drop precision xs)
-buildTree h xs =
-  let (c1, xs1) = buildTree (h - 1) xs
-      (c2, xs2) = buildTree (h - 1) xs1
-      (c3, xs3) = buildTree (h - 1) xs2
+-- construieste arborele de inaltime h si precizie prec
+buildTree :: Int -> Int -> [Double] -> (TernaryTree [Double], [Double])
+buildTree prec 0 xs =
+  let leafData = take prec xs
+   in leafData `seq` (Leaf leafData, drop prec xs)
+buildTree prec h xs =
+  let (c1, xs1) = buildTree prec (h - 1) xs
+      (c2, xs2) = buildTree prec (h - 1) xs1
+      (c3, xs3) = buildTree prec (h - 1) xs2
    in (Node c1 c2 c3, xs3)
 
 -- face media pe fiecare pozitie din cele 3 liste copil
@@ -71,9 +68,12 @@ averageArray xs = sum xs / fromIntegral (length xs)
 main :: IO ()
 main = do
   putStrLn "Enter tree height (recommended 8 to 14):"
-  input <- getLine
-  let height = read input :: Int
-      (tree, _) = buildTree height (passStream 123456789)
+  inputH <- getLine
+  putStrLn "Enter precision (e.g. 3):"
+  inputP <- getLine
+  let height = read inputH :: Int
+      prec = read inputP :: Int
+      (tree, _) = buildTree prec height (passStream 123456789)
       root = evaluateTree tree
   putStrLn $ "Root elements: " ++ show root
   putStrLn $ "Average: " ++ show (averageArray root)
