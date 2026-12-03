@@ -77,4 +77,3 @@ main = do
       (tree, _) = buildTree height (passStream 123456789)
       root = evaluateTree tree
   putStrLn $ "Root elements: " ++ show root
-  putStrLn $ "Estimated average pass length: " ++ show (averageArray root) ++ " m"
