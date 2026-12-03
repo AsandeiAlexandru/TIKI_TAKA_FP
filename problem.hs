@@ -76,3 +76,7 @@ main = do
       (tree, _) = buildTree height (passStream 123456789)
       root = evaluateTree tree
   putStrLn $ "Root elements: " ++ show root
+  putStrLn $ "Average: " ++ show (averageArray root)
+  putStrLn "Press Enter to exit..."
+  _ <- getLine
+  return ()
