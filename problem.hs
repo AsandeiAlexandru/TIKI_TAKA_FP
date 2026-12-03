@@ -69,7 +69,7 @@ main :: IO ()
 main = do
   putStrLn "Enter tree height (recommended 8 to 14):"
   inputH <- getLine
-  putStrLn "Enter precision (e.g. 3):"
+  putStrLn "Enter precision (recommended 1 to 5):"
   inputP <- getLine
   let height = read inputH :: Int
       prec = read inputP :: Int
